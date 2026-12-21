@@ -1,7 +1,8 @@
 import type { Key } from 'react';
 import { getRolePermission, type PermissionData } from '@/servers/system/role';
-import { useState, useEffect, useCallback } from 'react';
+import { useApiOptions } from '@/components/Selects/hooks/useApiOptions';
 import { Spin, type SelectProps } from 'antd';
+import { useMemo } from 'react';
 import MenuAuthorize from './MenuAuthorize';
 
 interface Props extends SelectProps {
@@ -10,27 +11,11 @@ interface Props extends SelectProps {
 
 function AuthorizeSelect(props: Props) {
   const { id, value, onChange } = props;
-  const [isLoading, setLoading] = useState(false);
-  const [list, setList] = useState<PermissionData[]>([]);
-
-  /** 获取数据 */
-  const getList = useCallback(async () => {
-    const params = { roleId: id };
-
-    try {
-      setLoading(true);
-      const res = await getRolePermission(params);
-      const { code, data } = res;
-      if (Number(code) !== 200) return;
-      setList(data?.treeData || []);
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    void getList();
-  }, [getList]);
+  const params = useMemo(() => ({ roleId: id }), [id]);
+  const { options, isLoading } = useApiOptions(
+    { api: getRolePermission, params, key: 'treeData' },
+    true,
+  );
 
   /**
    * 点击复选框
@@ -48,7 +33,7 @@ function AuthorizeSelect(props: Props) {
     <Spin spinning={isLoading}>
       <MenuAuthorize
         isBordered
-        treeData={list}
+        treeData={options as PermissionData[]}
         defaultCheckedKeys={value || []}
         onChange={handleCheckedKeysChange}
       />

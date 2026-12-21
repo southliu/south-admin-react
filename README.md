@@ -91,6 +91,7 @@ pnpm exec cross-env PLAYWRIGHT_CHANNEL=chrome pnpm test:e2e
 ```
 
 ## 🌐 后端项目
+![Rust](https://img.shields.io/badge/-Rust-black?style=plastic&logo=rust) [south-admin-rust](https://github.com/southliu/south-admin-rust)<br/>
 ![Go](https://img.shields.io/badge/-Go-black?style=plastic&logo=go) [south-admin-gin](https://github.com/southliu/south-admin-gin)<br/>
 ![Python](https://img.shields.io/badge/-Python-black?style=plastic&logo=python) [south-admin-fastApi](https://github.com/southliu/south-admin-fastApi)<br/>
 ![Python](https://img.shields.io/badge/-Python-black?style=plastic&logo=python) [south-admin-django](https://github.com/southliu/south-admin-django)<br/>

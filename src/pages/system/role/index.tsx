@@ -291,9 +291,9 @@ function Page() {
       </BaseCard>
 
       <Drawer
-        width={600}
+        size={600}
         title={createTitle}
-        maskClosable={false}
+        mask={{ closable: false }}
         open={isCreateOpen}
         onClose={closeCreate}
         footer={
